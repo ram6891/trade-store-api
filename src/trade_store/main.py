@@ -4,7 +4,7 @@ from fastapi import Depends, FastAPI, HTTPException, Query, status
 from sqlalchemy.orm import Session
 
 from trade_store.config import settings
-from trade_store.database import Base, engine, get_db
+from trade_store.database import get_db, init_db
 from trade_store.exception import (
     LowerVersionTradeError,
     PastMaturityDateError,
@@ -16,7 +16,7 @@ from trade_store.service import TradeStoreService
 
 @asynccontextmanager
 async def lifespan(_: FastAPI):
-    Base.metadata.create_all(bind=engine)
+    init_db()
     yield
 
 
