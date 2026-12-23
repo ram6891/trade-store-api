@@ -31,7 +31,9 @@ jobs:
         run: pytest -v --cov=trade_store --cov-report=term-missing
 
       - name: Run pip-audit OSS vulnerability scan
-        run: pip-audit --strict --desc
+        run: |
+          pip list --format=freeze | grep -v -i "^trade-store-api" > /tmp/reqs.txt
+          pip-audit --strict --desc -r /tmp/reqs.txt
 
       - name: Run Trivy filesystem scan (fail on CRITICAL)
         uses: aquasecurity/trivy-action@master
